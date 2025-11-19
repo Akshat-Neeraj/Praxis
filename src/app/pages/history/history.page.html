@@ -1,0 +1,79 @@
+<div class="history-page">
+  <header class="page-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1>Project History</h1>
+        <p class="subtitle">Track and manage your projects</p>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <span class="stat-number">{{ historyItems.length }}</span>
+          <span class="stat-label">Total Projects</span>
+        </div>
+        <div class="stat completed">
+          <span class="stat-number">{{ getCompletedCount() }}</span>
+          <span class="stat-label">Completed</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters">
+    <button 
+      *ngFor="let tab of ['all', 'in-progress', 'completed']" 
+      class="filter-btn"
+      [class.active]="isTabActive(tab)"
+      (click)="filterByTab(tab)">
+      {{ tab === 'all' ? 'All' : tab === 'in-progress' ? 'In Progress' : 'Completed' }}
+    </button>
+  </div>
+
+  <div class="projects">
+    <ng-container *ngIf="filteredItems.length > 0; else emptyState">
+      <div *ngFor="let item of filteredItems" class="project-card">
+        <div class="card-header">
+          <h3>{{ item.title }}</h3>
+          <span class="status" [class.completed]="item.status === 'completed'">
+            {{ item.status === 'completed' ? '✓ Completed' : 'In Progress' }}
+          </span>
+        </div>
+        
+        <div class="card-body">
+          <div class="meta-row">
+            <div class="meta-item">
+              <i class="far fa-calendar"></i>
+              <span>{{ formatDate(item.date) }}</span>
+            </div>
+            <div class="meta-item" *ngIf="item.domain">
+              <i class="fas fa-tag"></i>
+              <span>{{ item.domain }}</span>
+            </div>
+          </div>
+          
+          <p class="project-description" *ngIf="item.description">
+            {{ item.description }}
+          </p>
+          
+          <div class="card-footer">
+            <div class="price" *ngIf="item.price">
+              <span class="amount">${{ item.price }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <div class="empty-icon">
+          <i class="far fa-folder-open"></i>
+        </div>
+        <h3>No Projects Found</h3>
+        <p>No projects match your current filters</p>
+        <button class="btn-primary" (click)="resetFilters()">
+          Reset Filters
+        </button>
+      </div>
+    </ng-template>
+  </div>
+</div>

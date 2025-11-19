@@ -1,0 +1,14 @@
+<div class="home-container">
+  <div class="domains-grid">
+    <div *ngFor="let domain of domains" 
+         class="domain-card"
+         (click)="viewDomain(domain.id)">
+      
+      <div class="domain-icon">{{ domain.icon }}</div>
+      <h3 class="domain-name">{{ domain.name }}</h3>
+      <p class="domain-description">{{ domain.description }}</p>
+      
+      <button class="explore-btn">View Works</button>
+    </div>
+  </div>
+</div>

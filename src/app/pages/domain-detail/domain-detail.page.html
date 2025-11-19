@@ -1,0 +1,56 @@
+<div class="domain-detail-container">
+  <div class="domain-header">
+    <h1>{{ domainName }}</h1>
+    <p class="domain-description">{{ domainDescription }}</p>
+  </div>
+
+  <div class="works-container">
+    <h2>Available Works</h2>
+    
+    <div *ngIf="isLoading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading projects...</p>
+    </div>
+
+    <div *ngIf="!isLoading && projects.length === 0" class="no-projects">
+      <p>No projects available for this domain at the moment. Please check back later.</p>
+    </div>
+
+    <div class="projects-grid" *ngIf="!isLoading && projects.length > 0">
+      <div class="project-card" *ngFor="let project of projects">
+        <div class="project-details">
+          <h3>{{ project.title }}</h3>
+          <p class="project-description">{{ project.description }}</p>
+          
+          <div class="project-meta">
+            <div class="meta-item">
+              <i class="fas fa-dollar-sign"></i>
+              <span>${{ project.price.toLocaleString() }}</span>
+            </div>
+            <div class="meta-item">
+              <i class="far fa-clock"></i>
+              <span>{{ project.duration }}</span>
+            </div>
+            <div class="meta-item">
+              <i class="fas fa-briefcase"></i>
+              <span>{{ project.type }}</span>
+            </div>
+          </div>
+          
+          <div class="skills">
+            <span class="skill-tag" *ngFor="let skill of project.skills">
+              {{ skill }}
+            </span>
+          </div>
+          
+          <div class="project-footer">
+            <span class="posted-date">Posted {{ formatDate(project.posted) }}</span>
+            <button class="apply-button" (click)="apply(project)" [disabled]="project.applied">
+              {{ project.applied ? 'Applied' : 'Apply Now' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
